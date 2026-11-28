@@ -13,12 +13,16 @@
    ============================================================================== */
 
 :root {
-    --lb-verde-oscuro: #1e4d2b;
-    --lb-oliva: #5b6b2c;
-    --lb-verde: #7cc96a;
-    --lb-beige: #f4efe7;
-    --lb-borde: #d2c7b6;
-    --lb-fondo: #fcfbfa;
+    --lb-verde-oscuro: #405744;
+    --lb-oliva: #849477;
+    --lb-verde: #a8b99e;
+    --lb-beige: #eadccf;
+    --lb-borde: #d8cfc2;
+    --lb-fondo: #eef3ea;
+
+   --lb-salvia: #dde6d8;
+   --lb-rosa: #e9dde3;
+   --lb-crema: #faf8f3;
 }
 
 body {
