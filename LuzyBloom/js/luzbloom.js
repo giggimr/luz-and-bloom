@@ -171,6 +171,104 @@
             return true;
         });
 
+        /* ==========================================================================
+           3. AMPLIACIÓN DE TARJETAS: MISIÓN, VISIÓN Y MATERIAS PRIMAS
+           ========================================================================== */
+
+        // Agregar una lupa a cada tarjeta sin modificar su contenido original.
+        $('.mv-card').each(function () {
+            var $card = $(this);
+
+            if ($card.find('.mv-card-zoom').length) {
+                return;
+            }
+
+            var $zoom = $('<button>', {
+                type: 'button',
+                class: 'mv-card-zoom',
+                'aria-label': 'Ampliar ' + $card.find('h3').first().text(),
+                'aria-haspopup': 'dialog'
+            });
+
+            $zoom.html(
+                '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false">' +
+                '<circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="2"/>' +
+                '<path d="M16 16l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+                '</svg>'
+            );
+
+            $card.append($zoom);
+        });
+
+        // Crear una sola ventana reutilizable para las cuatro tarjetas.
+        var $modal = $('<div>', {
+            class: 'mv-modal-overlay',
+            role: 'presentation'
+        });
+
+        var $panel = $('<div>', {
+            class: 'mv-modal-panel',
+            role: 'dialog',
+            'aria-modal': 'true',
+            'aria-label': 'Información ampliada'
+        });
+
+        var $close = $('<button>', {
+            type: 'button',
+            class: 'mv-modal-close',
+            'aria-label': 'Cerrar ventana'
+        }).html('&times;');
+
+        var $body = $('<div>', { class: 'mv-modal-body' });
+
+        $panel.append($close, $body);
+        $modal.append($panel);
+        $('body').append($modal);
+
+        var $lastZoom = null;
+
+        function cerrarModal() {
+            $modal.removeClass('is-open');
+            $('body').removeClass('mv-modal-open');
+            $body.empty();
+
+            if ($lastZoom && $lastZoom.length) {
+                $lastZoom.trigger('focus');
+            }
+        }
+
+        // Abrir la tarjeta seleccionada dentro de la ventana ampliada.
+        $('.mv-card').on('click', '.mv-card-zoom', function () {
+            $lastZoom = $(this);
+            var $original = $(this).closest('.mv-card');
+            var $contenido = $original.clone();
+
+            // La copia no necesita otra lupa.
+            $contenido.find('.mv-card-zoom').remove();
+
+            $body.empty().append($contenido);
+            $panel.attr('aria-label', 'Información ampliada: ' + $original.find('h3').first().text());
+
+            $modal.addClass('is-open');
+            $('body').addClass('mv-modal-open');
+            $close.trigger('focus');
+        });
+
+        // Cerrar con el botón, al pulsar fuera o con Escape.
+        $close.on('click', cerrarModal);
+
+        $modal.on('click', function (e) {
+            if (e.target === this) {
+                cerrarModal();
+            }
+        });
+
+        $(document).on('keydown.mvModal', function (e) {
+            if (e.key === 'Escape' && $modal.hasClass('is-open')) {
+                cerrarModal();
+            }
+        });
+
         console.log('[Luz & Bloom] Módulos de filtrado y validación listos.');
     });
 
