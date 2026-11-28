@@ -16,13 +16,13 @@
     --lb-verde-oscuro: #405744;
     --lb-oliva: #849477;
     --lb-verde: #a8b99e;
-    --lb-beige: #eadccf;
-    --lb-borde: #d8cfc2;
-    --lb-fondo: #eef3ea;
+    --lb-beige: #f0f5ed;
+    --lb-borde: #d8e1d4;
+    --lb-fondo: #f0f5ed;
 
    --lb-salvia: #dde6d8;
-   --lb-rosa: #e9dde3;
-   --lb-crema: #faf8f3;
+   --lb-rosa: #ffffff;
+   --lb-crema: #ffffff;
 }
 
 body {
