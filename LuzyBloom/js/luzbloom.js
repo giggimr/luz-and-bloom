@@ -269,6 +269,86 @@
             }
         });
 
+
+        /* ==========================================================================
+           4. ACCESIBILIDAD: TAMAÑO DE TEXTO Y BOTÓN VOLVER ARRIBA
+           ========================================================================== */
+
+        // Controles para ajustar el tamaño del texto.
+        var escalaTexto = 1;
+        var $controlesTexto = $('<div>', {
+            class: 'lb-text-controls',
+            role: 'group',
+            'aria-label': 'Ajustar tamaño del texto'
+        });
+
+        var $textoMenos = $('<button>', {
+            type: 'button',
+            class: 'lb-text-btn',
+            'aria-label': 'Disminuir tamaño del texto'
+        }).text('A−');
+
+        var $textoMas = $('<button>', {
+            type: 'button',
+            class: 'lb-text-btn',
+            'aria-label': 'Aumentar tamaño del texto'
+        }).text('A+');
+
+        var $estadoTexto = $('<span>', {
+            class: 'sr-only',
+            'aria-live': 'polite'
+        }).text('Tamaño de texto normal');
+
+        $controlesTexto.append($textoMenos, $textoMas, $estadoTexto);
+        $('body').append($controlesTexto);
+
+        function actualizarEscalaTexto() {
+            $('body').css('--lb-text-scale', escalaTexto);
+            $estadoTexto.text(
+                escalaTexto === 1
+                    ? 'Tamaño de texto normal'
+                    : 'Tamaño de texto ' + Math.round(escalaTexto * 100) + ' por ciento'
+            );
+            $textoMenos.prop('disabled', escalaTexto <= 0.9);
+            $textoMas.prop('disabled', escalaTexto >= 1.3);
+        }
+
+        $textoMas.on('click', function () {
+            escalaTexto = Math.min(1.3, Math.round((escalaTexto + 0.1) * 10) / 10);
+            actualizarEscalaTexto();
+        });
+
+        $textoMenos.on('click', function () {
+            escalaTexto = Math.max(0.9, Math.round((escalaTexto - 0.1) * 10) / 10);
+            actualizarEscalaTexto();
+        });
+
+        actualizarEscalaTexto();
+
+        // Botón flotante para regresar al inicio de la página.
+        var $volverArriba = $('<button>', {
+            type: 'button',
+            class: 'lb-back-to-top',
+            'aria-label': 'Volver al inicio de la página'
+        }).html(
+            '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">' +
+            '<path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '</svg>'
+        );
+
+        $('body').append($volverArriba);
+
+        function actualizarBotonArriba() {
+            $volverArriba.toggleClass('is-visible', $(window).scrollTop() > 300);
+        }
+
+        $(window).on('scroll.lbBackToTop', actualizarBotonArriba);
+        actualizarBotonArriba();
+
+        $volverArriba.on('click', function () {
+            $('html, body').animate({ scrollTop: 0 }, 500);
+        });
+
         console.log('[Luz & Bloom] Módulos de filtrado y validación listos.');
     });
 
