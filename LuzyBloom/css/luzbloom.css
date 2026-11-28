@@ -26,7 +26,10 @@
 }
 
 body {
-    background-color: var(--lb-fondo);
+    background-color: #F0F5ED;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='%23A8B99E' fill-opacity='.16'%3E%3Cellipse cx='35' cy='40' rx='7' ry='15' transform='rotate(-40 35 40)'/%3E%3Cellipse cx='55' cy='25' rx='7' ry='15' transform='rotate(40 55 25)'/%3E%3Cellipse cx='85' cy='105' rx='7' ry='15' transform='rotate(-40 85 105)'/%3E%3Cellipse cx='105' cy='90' rx='7' ry='15' transform='rotate(40 105 90)'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 150px 150px;
     color: #333333;
     font-family: 'Lato', 'Segoe UI', Tahoma, sans-serif;
 }
